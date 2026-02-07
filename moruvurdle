@@ -1,0 +1,765 @@
+<p id="timer"></p>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Moruvurdle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Moruvurdle</h1>
+
+<input id="entrada" placeholder="Digite o nome do personagem" oninput="filtrar()">
+<div id="sugestoes"></div>
+
+<table>
+  <thead>
+    <tr>
+      <td>Nome</td>
+      <td>Gênero</td>
+      <td>Espécie</td>
+      <td>Conjurador</td>
+      <td>Tendência</td>
+      <td>Afiliações</td>
+      <td>Portador</td>
+      <td>Atributos</td>
+      <td>Paradeiro</td>
+    </tr>
+  </thead>
+  <tbody id="resultado"></tbody>
+</table>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+[
+  {
+    "nome": "Umyr Malogrove",
+    "genero": "Masculino",
+    "especie": "Humanóide",
+    "conjurador": "Total",
+    "tendencia": "Leal e Neutro",
+    "afiliacoes": "Academia de Artes Mágicas; Grupo do Choros; Aldeia do Mar",
+    "portador": "Nenhum",
+    "atributos": "Inteligência; Constituição",
+    "paradeiro": "Desconhecido"
+  },
+  {
+    "nome": "Morgana",
+    "genero": "Feminino",
+    "especie": "Humanóide",
+    "conjurador": "Mínimo",
+    "tendencia": "Caótico e Bom",
+    "afiliacoes": "Grupo do Choros; Guilda de Ladrões; Aldeia do Mar",
+    "portador": "Nenhum",
+    "atributos": "Destreza; Inteligência",
+    "paradeiro": "Desconhecido"
+  },
+  {
+    "nome": "Dorivan Terkon",
+    "genero": "Masculino",
+    "especie": "Humanóide",
+    "conjurador": "Nulo",
+    "tendencia": "Caótico e Neutro",
+    "afiliacoes": "Nenhuma", 
+    "portador": "Maldição",
+    "atributos": "Destreza; Inteligência",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Melina Fernán",
+    "genero": "Feminino",
+    "especie": "Humanóide",
+    "conjurador": "Nulo",
+    "tendencia": "Leal e Bom",
+    "afiliacoes": "Aldeia do Mar; Grupo do Choros", 
+    "portador": "Nenhum",
+    "atributos": "Força; Constituição",
+    "paradeiro": "Desconhecido"
+  },
+  {
+    "nome": "Sofia Lime",
+    "genero": "Feminino",
+    "especie": "Humanóide",
+    "conjurador": "Parcial",
+    "tendencia": "Leal e Bom",
+    "afiliacoes": "Aldeia do Mar; Grupo do Choros",
+    "portador": "Nenhum",
+    "atributos": "Destreza; Inteligência",
+    "paradeiro": "Desconhecido"
+  },
+  {
+    "nome": "Gneth",
+    "genero": "Masculino",
+    "especie": "Aberração",
+    "conjurador": "Total",
+    "tendencia": "Caótico e Mau",
+    "afiliacoes": "Nenhuma", 
+    "portador": "Nenhum",
+    "atributos": "Força; Constituição",
+    "paradeiro": "Desconhecido"
+  },
+  {
+    "nome": "Hamura",
+    "genero": "Feminino",
+    "especie": "Humanóide",
+    "conjurador": "Nulo",
+    "tendencia": "Caótico e Bom",
+    "afiliacoes": "Caçadores de Demônio", 
+    "portador": "Nenhum",
+    "atributos": "Destreza; Sabedoria",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Ozhalum",
+    "genero": "Masculino",
+    "especie": "Monstruosidade",
+    "conjurador": "Nulo",
+    "tendencia": "Caótico e Mau",
+    "afiliacoes": "Nenhuma", 
+    "portador": "Maldição",
+    "atributos": "Força; Constituição",
+    "paradeiro": "Desconhecido"
+  },
+  {
+    "nome": "Moruvur",
+    "genero": "Masculino",
+    "especie": "Humanóide",
+    "conjurador": "Nulo",
+    "tendencia": "Leal e Bom",
+    "afiliacoes": "Realeza de Moruvur", 
+    "portador": "Maldição",
+    "atributos": "Sabedoria; Carisma",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Heisel Yarkan",
+    "genero": "Feminino",
+    "especie": "Humanóide",
+    "conjurador": "Nulo",
+    "tendencia": "Leal e Neutro",
+    "afiliacoes": "Onis", 
+    "portador": "Bendição; Maldição",
+    "atributos": "Força; Destreza; Carisma",
+    "paradeiro": "Terras Kármicas"
+  },
+  {
+    "nome": "Dolus",
+    "genero": "Masculino",
+    "especie": "Humanóide",
+    "conjurador": "Total",
+    "tendencia": "Leal e Mau",
+    "afiliacoes": "Lux Rubrum",
+    "portador": "Nenhum",
+    "atributos": "Destreza; Inteligência",
+    "paradeiro": "Desconhecido"
+  },
+  {
+    "nome": "Munaro",
+    "genero": "Masculino",
+    "especie": "Humanóide",
+    "conjurador": "Nulo",
+    "tendencia": "Leal e Mau",
+    "afiliacoes": "Onis",
+    "portador": "Bendição; Maldição",
+    "atributos": "Força; Destreza; Constituição",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Demônio do Bosque",
+    "genero": "Masculino",
+    "especie": "Monstruosidade",
+    "conjurador": "Nulo",
+    "tendencia": "Imparcial",
+    "afiliacoes": "Nenhuma",
+    "portador": "Nenhum",
+    "atributos": "Força; Constituição",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Demônio Carniceiro",
+    "genero": "Masculino",
+    "especie": "Corruptor",
+    "conjurador": "Nulo",
+    "tendencia": "Caótico e Mau",
+    "afiliacoes": "Nenhuma",
+    "portador": "Nenhum",
+    "atributos": "Força; Destreza; Constituição",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Laucyan",
+    "genero": "Masculino",
+    "especie": "Humanóide",
+    "conjurador": "Mínimo",
+    "tendencia": "Caótico e Bom",
+    "afiliacoes": "Exército; Onis; Grupo do Choros",
+    "portador": "Nenhum",
+    "atributos": "Força; Constituição",
+    "paradeiro": "Terras Kármicas"
+  },
+  {
+    "nome": "Eyva",
+    "genero": "Feminino",
+    "especie": "Humanóide",
+    "conjurador": "Parcial",
+    "tendencia": "Caótico e Neutro",
+    "afiliacoes": "Onis",
+    "portador": "Bendição",
+    "atributos": "Inteligência; Sabedoria; Carisma",
+    "paradeiro": "Terras Kármicas"
+  },
+  {
+    "nome": "Ceifador Necrótico",
+    "genero": "Masculino",
+    "especie": "Morto-Vivo",
+    "conjurador": "Mínimo",
+    "tendencia": "Caótico e Neutro",
+    "afiliacoes": "Congresso dos Moedores",
+    "portador": "Nenhum",
+    "atributos": "Força; Destreza; Constituição",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Médico de Villi",
+    "genero": "Masculino",
+    "especie": "Humanóide",
+    "conjurador": "Nulo",
+    "tendencia": "Caótico e Neutro",
+    "afiliacoes": "Médicos de Villi",
+    "portador": "Nenhum",
+    "atributos": "Força; Destreza",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Hurmon",
+    "genero": "Masculino",
+    "especie": "Humanóide",
+    "conjurador": "Nulo",
+    "tendencia": "Leal e Bom",
+    "afiliacoes": "Grupo do Choros; Aldeia do Mar; Onis",
+    "portador": "Maldição",
+    "atributos": "Força; Constituição",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Teki",
+    "genero": "Masculino",
+    "especie": "Humanóide",
+    "conjurador": "Nulo",
+    "tendencia": "Leal e Mau",
+    "afiliacoes": "Onis",
+    "portador": "Nenhum",
+    "atributos": "Força; Destreza; Constituição; Carisma",
+    "paradeiro": "Desconhecido"
+  },
+  {
+    "nome": "Sentinela da Cúpula (Cavaleiro)",
+    "genero": "Masculino",
+    "especie": "Humanóide",
+    "conjurador": "Nulo",
+    "tendencia": "Leal e Neutro",
+    "afiliacoes": "Exército; Realeza de Moruvur",
+    "portador": "Nenhum",
+    "atributos": "Força; Destreza; Constituição",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Sentinela da Cúpula (Cão)",
+    "genero": "Masculino",
+    "especie": "Besta",
+    "conjurador": "Nulo",
+    "tendencia": "Leal e Neutro",
+    "afiliacoes": "Exército",
+    "portador": "Nenhum",
+    "atributos": "Força; Destreza",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Harry",
+    "genero": "Masculino",
+    "especie": "Humanóide",
+    "conjurador": "Total",
+    "tendencia": "Caótico e Neutro",
+    "afiliacoes": "Grupo do Choros",
+    "portador": "Nenhum",
+    "atributos": "Destreza; Sabedoria",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Yariken Sariãm",
+    "genero": "Masculino",
+    "especie": "Humanóide",
+    "conjurador": "Total",
+    "tendencia": "Caótico e Neutro",
+    "afiliacoes": "Grupo do Passos",
+    "portador": "Nenhum",
+    "atributos": "Destreza; Carisma",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Lima Ivo",
+    "genero": "Feminino",
+    "especie": "Morto-Vivo",
+    "conjurador": "Nulo",
+    "tendencia": "Leal e Bom",
+    "afiliacoes": "Nenhuma",
+    "portador": "Nenhum",
+    "atributos": "Irrelevante",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Kalighan",
+    "genero": "Masculino",
+    "especie": "Humanóide",
+    "conjurador": "Nulo",
+    "tendencia": "Leal e Bom",
+    "afiliacoes": "Realeza de Moruvur",
+    "portador": "Nenhum",
+    "atributos": "Inteligência; Sabedoria",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Mako",
+    "genero": "Masculino",
+    "especie": "Humanóide",
+    "conjurador": "Nulo",
+    "tendencia": "Leal e Bom",
+    "afiliacoes": "Exército; Grupo do Passos",
+    "portador": "Nenhum",
+    "atributos": "Força; Sabedoria",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Kaily",
+    "genero": "Feminino",
+    "especie": "Humanóide",
+    "conjurador": "Total",
+    "tendencia": "Leal e Bom",
+    "afiliacoes": "Grupo do Passos",
+    "portador": "Nenhum",
+    "atributos": "Destreza; Sabedoria",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Voss Vesperis",
+    "genero": "Feminino",
+    "especie": "Humanóide",
+    "conjurador": "Total",
+    "tendencia": "Leal e Neutro",
+    "afiliacoes": "Grupo do Passos; Exército dos Lobos",
+    "portador": "Maldição",
+    "atributos": "Inteligência; Sabedoria",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Elisyra Illenchar",
+    "genero": "Feminino",
+    "especie": "Humanóide",
+    "conjurador": "Nulo",
+    "tendencia": "Leal e Bom",
+    "afiliacoes": "Grupo do Passos",
+    "portador": "Nenhum",
+    "atributos": "Sabedoria; Carisma",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Theotermann",
+    "genero": "Masculino",
+    "especie": "Humanóide",
+    "conjurador": "Nulo",
+    "tendencia": "Leal e Bom",
+    "afiliacoes": "Nenhuma",
+    "portador": "Nenhum",
+    "atributos": "Sabedoria; Carisma",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Grogur",
+    "genero": "Masculino",
+    "especie": "Humanóide",
+    "conjurador": "Nulo",
+    "tendencia": "Caótico e Bom",
+    "afiliacoes": "Grupo do Passos",
+    "portador": "Nenhum",
+    "atributos": "Força; Sabedoria",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Kadreh",
+    "genero": "Masculino",
+    "especie": "Humanóide",
+    "conjurador": "Nulo",
+    "tendencia": "Leal e Mau",
+    "afiliacoes": "Exército dos Lobos",
+    "portador": "Nenhum",
+    "atributos": "Força; Destreza; Constituição; Sabedoria",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Athernalo",
+    "genero": "Masculino",
+    "especie": "Dragão",
+    "conjurador": "Nulo",
+    "tendencia": "Caótico e Mau",
+    "afiliacoes": "Nenhuma",
+    "portador": "Nenhum",
+    "atributos": "Força; Constituição",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Terceiro Conspiracionista",
+    "genero": "Masculino",
+    "especie": "Humanóide",
+    "conjurador": "Nulo",
+    "tendencia": "Leal e Mal",
+    "afiliacoes": "Conspiracionistas",
+    "portador": "Nenhum",
+    "atributos": "Força; Destreza; Constituição; Inteligência; Carisma",
+    "paradeiro": "Ganishar Estrelada"
+  },
+  {
+    "nome": "Grofarius",
+    "genero": "Masculino",
+    "especie": "Morto-Vivo",
+    "conjurador": "Nulo",
+    "tendencia": "Leal e Neutro",
+    "afiliacoes": "Magos Remno",
+    "portador": "Nenhum",
+    "atributos": "Força; Destreza; Inteligência",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Drecherout",
+    "genero": "Masculino",
+    "especie": "Monstruosidade",
+    "conjurador": "Nulo",
+    "tendencia": "Leal e Neutro",
+    "afiliacoes": "Conspiracionistas",
+    "portador": "Nenhum",
+    "atributos": "Força; Destreza; Constituição",
+    "paradeiro": "Ganishar Estrelada"
+  },
+  {
+    "nome": "Illavan",
+    "genero": "Masculino",
+    "especie": "Humanóide",
+    "conjurador": "Nulo",
+    "tendencia": "Leal e Neutro",
+    "afiliacoes": "Cavaleiros do Sol Partido",
+    "portador": "Nenhum",
+    "atributos": "Força; Constituição",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Ronokarin",
+    "genero": "Masculino",
+    "especie": "Monstruosidade",
+    "conjurador": "Nulo",
+    "tendencia": "Imparcial",
+    "afiliacoes": "Nenhuma",
+    "portador": "Nenhum",
+    "atributos": "Força; Destreza; Constituição; Sabedoria",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Adeatros",
+    "genero": "Masculino",
+    "especie": "Dragão",
+    "conjurador": "Nulo",
+    "tendencia": "Caótico e Mau",
+    "afiliacoes": "Nenhuma",
+    "portador": "Nenhum",
+    "atributos": "Força; Constituição",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Primeiro Guardião",
+    "genero": "Masculino",
+    "especie": "Humanóide",
+    "conjurador": "Nulo",
+    "tendencia": "Leal e Mau",
+    "afiliacoes": "Exército dos Lobos",
+    "portador": "Maldição",
+    "atributos": "Força; Constituição",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Yozeram",
+    "genero": "Masculino; Feminino",
+    "especie": "Humanóide",
+    "conjurador": "Nulo",
+    "tendencia": "Caótico e Neutro",
+    "afiliacoes": "Nenhuma",
+    "portador": "Nenhum",
+    "atributos": "Destreza; Constituição; Inteligência; Sabedoria; Carisma",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Servente da Revelação",
+    "genero": "Masculino",
+    "especie": "Humanóide",
+    "conjurador": "Nulo",
+    "tendencia": "Leal e Neutro",
+    "afiliacoes": "Serventes da Revelação",
+    "portador": "Nenhum",
+    "atributos": "Força; Destreza; Constituição; Sabedoria; Carisma",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Mago da Revelação",
+    "genero": "Masculino",
+    "especie": "Humanóide",
+    "conjurador": "Mínimo",
+    "tendencia": "Leal e Neutro",
+    "afiliacoes": "Serventes da Revelação",
+    "portador": "Nenhum",
+    "atributos": "Destreza; Inteligência; Sabedoria; Carisma",
+    "paradeiro": "Moruvur"
+  },
+  {
+    "nome": "Alvarez Nélio",
+    "genero": "Masculino",
+    "especie": "Humanóide",
+    "conjurador": "Nulo",
+    "tendencia": "Leal e Bom",
+    "afiliacoes": "Exército; Realeza de Moruvur",
+    "portador": "Nenhum",
+    "atributos": "Força; Sabedoria",
+    "paradeiro": "Moruvur"
+  }
+]
+
+function getDiaAtual() {
+  return new Date().toISOString().split("T")[0];
+}
+
+function gerarIndiceDiario(total) {
+  const hoje = new Date();
+  const base = new Date(2024, 0, 1); // data fixa
+  const dias = Math.floor((hoje - base) / (1000 * 60 * 60 * 24));
+  return dias % total;
+}
+
+let tentados = [];
+let personagens = [];
+let segredo = null;
+
+const entrada = document.getElementById("entrada");
+const sugestoes = document.getElementById("sugestoes");
+const resultado = document.getElementById("resultado");
+
+// Carregar personagens do JSON
+fetch("personagens.json")
+  .then(res => res.json())
+  .then(dados => {
+    personagens = dados;
+
+    // personagem secreto aleatório
+    const hoje = getDiaAtual();
+const ultimoDia = localStorage.getItem("ultimoDia");
+
+if (ultimoDia !== hoje) {
+  tentados = [];
+  resultado.innerHTML = "";
+  localStorage.setItem("ultimoDia", hoje);
+}
+
+const indice = gerarIndiceDiario(personagens.length);
+segredo = personagens[indice];
+
+console.log("Dia:", hoje);
+console.log("Personagem secreto:", segredo.nome);
+});
+
+// Busca automática
+function filtrar() {
+  const texto = entrada.value.toLowerCase();
+  sugestoes.innerHTML = "";
+
+  if (!texto) return;
+
+  personagens
+    .slice()
+    .sort((a, b) =>
+      a.nome.localeCompare(b.nome, "pt-BR", { sensitivity: "base" })
+    )
+    .filter(p =>
+      p.nome.toLowerCase().includes(texto) &&
+      !tentados.includes(p.nome)
+    )
+    .forEach(p => {
+      const div = document.createElement("div");
+      div.className = "sugestao";
+      div.textContent = p.nome;
+      div.onclick = () => tentar(p);
+      sugestoes.appendChild(div);
+    });
+}
+
+// Função de comparação
+function comparar(valor, segredoValor) {
+  if (!valor || !segredoValor) return "errado";
+  if (valor === segredoValor) return "certo";
+
+  const lista1 = valor.split("; ");
+  const lista2 = segredoValor.split("; ");
+
+  const temAlgoEmComum = lista1.some(item =>
+    lista2.includes(item)
+  );
+
+  return temAlgoEmComum ? "meio" : "errado";
+}
+
+// Tentativa do jogador
+function tentar(p) {
+  if (!segredo) return;
+
+  // Bloquear repetição
+  if (tentados.includes(p.nome)) return;
+
+  tentados.push(p.nome);
+
+  sugestoes.innerHTML = "";
+  entrada.value = "";
+
+  const linha = document.createElement("tr");
+
+  linha.innerHTML = `
+  <td class="flip delay-0 ${p.nome === segredo.nome ? 'certo' : 'errado'}">${p.nome}</td>
+  <td class="flip delay-1 ${comparar(p.genero, segredo.genero)}">${p.genero}</td>
+  <td class="flip delay-2 ${comparar(p.especie, segredo.especie)}">${p.especie}</td>
+  <td class="flip delay-3 ${comparar(p.conjurador, segredo.conjurador)}">${p.conjurador}</td>
+  <td class="flip delay-4 ${comparar(p.tendencia, segredo.tendencia)}">${p.tendencia}</td>
+  <td class="flip delay-5 ${comparar(p.afiliacoes, segredo.afiliacoes)}">${p.afiliacoes}</td>
+  <td class="flip delay-6 ${comparar(p.portador, segredo.portador)}">${p.portador}</td>
+  <td class="flip delay-7 ${comparar(p.atributos, segredo.atributos)}">${p.atributos}</td>
+  <td class="flip delay-8 ${comparar(p.paradeiro, segredo.paradeiro)}">${p.paradeiro}</td>
+`;
+
+
+  resultado.appendChild(linha);
+}
+
+function atualizarTimer() {
+  const agora = new Date();
+  const meiaNoite = new Date();
+  meiaNoite.setHours(24, 0, 0, 0);
+
+  const diff = meiaNoite - agora;
+
+  const horas = String(Math.floor(diff / (1000 * 60 * 60))).padStart(2, "0");
+  const minutos = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, "0");
+  const segundos = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+
+  document.getElementById("timer").textContent =
+    `Próximo personagem em: ${horas}:${minutos}:${segundos}`;
+}
+
+setInterval(atualizarTimer, 1000);
+atualizarTimer();
+
+
+body {
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: white;
+  text-align: center;
+}
+
+input {
+  padding: 10px;
+  width: 300px;
+}
+
+.sugestao {
+  background: #222;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.sugestao:hover {
+  background: #333;
+}
+
+table {
+  border-collapse: separate;
+  border-spacing: 8px;
+  margin-top: 20px;
+}
+
+td {
+  min-width: 120px;
+  min-height: 60px;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: bold;
+  border: 2px solid #222;
+}
+
+img {
+  width: 50px;
+}
+
+.certo {
+  background: #2ecc71;
+}
+
+.meio {
+  background: #f1c40f;
+  color: #000;
+}
+
+.errado {
+  background: #444;
+  color: #aaa;
+}
+
+td {
+  padding: 8px;
+  border: 1px solid #333;
+  font-weight: bold;
+  animation: flip 0.5s ease;
+}
+
+@keyframes flip {
+  0% {
+    transform: rotateX(90deg);
+    opacity: 0;
+  }
+  100% {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+
+  .flip {
+  animation: flip 0.6s ease forwards;
+  transform-origin: center;
+  opacity: 0;
+}
+
+@keyframes flip {
+  0% {
+    transform: rotateX(90deg);
+    opacity: 0;
+  }
+  100% {
+    transform: rotateX(0);
+    opacity: 1;
+  }
+
+.delay-0 { animation-delay: 0s; }
+.delay-1 { animation-delay: 0.15s; }
+.delay-2 { animation-delay: 0.3s; }
+.delay-3 { animation-delay: 0.45s; }
+.delay-4 { animation-delay: 0.6s; }
+.delay-5 { animation-delay: 0.75s; }
+.delay-6 { animation-delay: 0.9s; }
+.delay-7 { animation-delay: 1.05s; }
+.delay-8 { animation-delay: 1.2s; }
+}
